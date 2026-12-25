@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IXORA Residence | Sales Hub - Jora Developments</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2pdf.js for direct single-page PDF download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Google Fonts: Cairo (Arabic) & Inter (English / Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: '#4E5D4E',
+            darkolive: '#364236',
+            cream: '#F8F7F4',
+            subtle: '#E5E2DC',
+            accent: '#E05A33'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Inter', 'sans-serif'],
+            inter: ['Inter', 'Cairo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #F8F7F4;
+      color: #1F2922;
+      -webkit-tap-highlight-color: transparent;
+      letter-spacing: 0px !important;
+      word-spacing: 0.14em;
+    }
+
+    #offer-card, #offer-card * {
+      letter-spacing: 0px;
+    }
+
+    .brand-word {
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.14em !important;
+    }
+
+    .num {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      direction: ltr;
+      display: inline-block;
+      letter-spacing: 0px !important;
+    }
+
+    .unit-active {
+      border-color: #4E5D4E !important;
+      background-color: #EEF2EE !important;
+      box-shadow: 0 0 0 2px rgba(78, 93, 78, 0.25);
+    }
+
+    /* Hide scrollbar for horizontal chip bar on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Subtle desktop scrollbar */
+    @media (min-width: 1024px) {
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: #F8F7F4; }
+      ::-webkit-scrollbar-thumb { background: #CFCBC3; border-radius: 9999px; }
+      ::-webkit-scrollbar-thumb:hover { background: #4E5D4E; }
+    }
+
+    /* Bulletproof Laptop & Mobile Single-Page PDF Export Mode */
+    .pdf-exporting {
+      width: 740px !important;
+      max-width: 740px !important;
+      min-width: 740px !important;
+      margin: 0 !important;
+      padding: 18px !important;
+      box-sizing: border-box !important;
+      background: #ffffff !important;
+      direction: rtl !important;
+      transform: none !important;
+      position: relative !important;
+      left: 0 !important;
+      right: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      letter-spacing: normal !important;
+      word-spacing: normal !important;
+    }
+
+    .pdf-exporting * {
+      letter-spacing: normal !important;
+      word-spacing: normal !important;
+      box-sizing: border-box !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    .pdf-exporting .brand-word {
+      letter-spacing: 0.14em !important;
+    }
+
+    .pdf-exporting .no-print {
+      display: none !important;
+    }
+
+    .pdf-section {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 6mm; }
+      body {
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding-bottom: 0 !important;
+      }
+      .no-print { display: none !important; }
+      #layout-shell { display: block !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+      #offer-section { display: block !important; }
+      #offer-card {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+  <!-- Optional offline Base64 layouts bundle (generated via PowerShell) -->
+  <script src="layouts.js"></script>
+</head>
+<body class="min-h-screen flex flex-col antialiased pb-24 lg:pb-6 selection:bg-accent/15 selection:text-darkolive">
+
+  <!-- Top Brand Header (Sticky) -->
+  <header class="no-print bg-olive text-white shadow-sm sticky top-0 z-40 border-b border-darkolive/20">
+    <div class="max-w-[1340px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logos -->
+      <div class="flex items-center gap-3">
+        <img src="images/ixora-logo.png" alt="IXORA Residence" class="h-9 sm:h-10 w-auto object-contain" />
+        <span class="text-white/30">|</span>
+        <img src="images/jora-logo.png" alt="Jora Developments" class="h-6 sm:h-7 w-auto object-contain" />
+      </div>
+
+      <!-- Desktop Status Pill -->
+      <div class="hidden lg:flex items-center gap-2 bg-darkolive/75 border border-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+        <span class="w-2 h-2 rounded-full bg-accent"></span>
+        <span>68 وحدة متاحة</span>
+        <span class="text-white/30">|</span>
+        <span>حدائق أكتوبر — أمام جامعة زويل مباشرة</span>
+      </div>
+
+      <!-- Mobile Live Unit Count Badge -->
+      <div class="lg:hidden flex items-center gap-2">
+        <span id="mobile-header-badge" class="bg-darkolive/80 border border-white/15 px-3 py-1 rounded-full text-[11px] font-bold num">
+          68 وحدة
+        </span>
+      </div>
+    </div>
+
+    <!-- Mobile Segmented Tab Switcher -->
+    <div class="lg:hidden bg-darkolive/95 px-3 py-2 flex items-center gap-2 border-t border-white/10">
+      <button
+        id="tab-list"
+        type="button"
+        class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-white text-darkolive shadow-sm"
+      >
+        قائمة الوحدات (<span id="tab-count" class="num">68</span>)
+      </button>
+      <button
+        id="tab-offer"
+        type="button"
+        class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-transparent text-cream/85 border border-white/15"
+      >
+        عرض الوحدة (<span id="tab-unit-code" class="num">A6-G01</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Responsive Container -->
+  <div id="layout-shell" class="max-w-[1340px] w-full mx-auto px-3 sm:px-6 py-4 lg:py-5 flex flex-col lg:flex-row gap-5 items-start flex-1">
+
+    <!-- Units Sidebar (Desktop Sticky Left) / List View (Mobile) -->
+    <aside
+      id="list-section"
+      class="no-print w-full lg:w-[370px] lg:shrink-0 bg-white rounded-2xl border border-subtle shadow-sm overflow-hidden flex flex-col lg:sticky lg:top-[76px] lg:max-h-[calc(100vh-96px)]"
+    >
+      <!-- Desktop Sidebar Header -->
+      <div class="hidden lg:flex px-4 py-3 bg-darkolive text-white items-center justify-between">
+        <span class="font-bold text-sm">الوحدات المتاحة</span>
+        <span id="match-count" class="bg-accent text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full num">68</span>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="p-3 bg-cream/80 border-b border-subtle space-y-2.5">
+        <!-- Search Input -->
+        <div class="relative">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="ابحث بالعمارة، الكود، أو المساحة..."
+            class="w-full pr-3.5 pl-9 py-2.5 text-sm bg-white border border-subtle rounded-xl focus:outline-none focus:ring-2 focus:ring-olive focus:border-olive transition"
+          />
+          <svg class="w-4 h-4 text-olive absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+
+        <!-- Horizontal Garden / Reset Toggle Bar -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button
+            id="btn-garden-toggle"
+            type="button"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-emerald-800 border-emerald-200 hover:bg-emerald-50"
+          >
+            🌿 وحدات الجاردن فقط (7)
+          </button>
+          <button
+            id="btn-reset-filters"
+            type="button"
+            class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold border border-subtle bg-white text-olive hover:bg-cream transition cursor-pointer"
+          >
+            إعادة تعيين
+          </button>
+        </div>
+
+        <!-- Dropdown Filters: Building, Floor, Rooms -->
+        <div class="grid grid-cols-3 gap-2">
+          <select id="filter-building" class="px-2.5 py-2 text-xs font-bold bg-white border border-subtle rounded-xl focus:outline-none focus:border-olive text-darkolive">
+            <option value="">العمارة (الكل)</option>
+          </select>
+          <select id="filter-floor" class="px-2.5 py-2 text-xs font-bold bg-white border border-subtle rounded-xl focus:outline-none focus:border-olive text-darkolive">
+            <option value="">الدور (الكل)</option>
+            <option value="0">الأرضي</option>
+            <option value="1">الأول</option>
+            <option value="2">الثاني</option>
+            <option value="3">الثالث</option>
+            <option value="4">الرابع</option>
+          </select>
+          <select id="filter-rooms" class="px-2.5 py-2 text-xs font-bold bg-white border border-subtle rounded-xl focus:outline-none focus:border-olive text-darkolive">
+            <option value="">الغرف (الكل)</option>
+            <option value="2">2 غرف</option>
+            <option value="3">3 غرف</option>
+          </select>
+        </div>
+
+        <!-- Live Filtered Counter -->
+        <div class="flex items-center justify-between text-[11px] font-bold text-olive px-0.5">
+          <span>نتائج البحث: <span id="live-counter" class="text-accent num">68</span> من 68 وحدة</span>
+        </div>
+      </div>
+
+      <!-- Scrollable Unit Cards List -->
+      <div id="units-list" class="p-2.5 space-y-2.5 overflow-y-auto flex-1"></div>
+    </aside>
+
+    <!-- Offer Card Section -->
+    <main id="offer-section" class="hidden lg:flex flex-1 w-full flex-col items-center">
+
+      <!-- Mobile Back Button -->
+      <div class="no-print lg:hidden w-full max-w-[820px] flex items-center justify-between gap-2 mb-3">
+        <button
+          id="btn-back-list"
+          type="button"
+          class="inline-flex items-center gap-2 bg-white border border-subtle text-darkolive font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm active:scale-95 transition cursor-pointer"
+        >
+          <span>← رجوع للقائمة</span>
+        </button>
+        <span class="text-xs font-bold text-olive num">وحدة <span id="mobile-back-code">A6-G01</span></span>
+      </div>
+
+      <!-- Desktop Top Action Bar -->
+      <div class="no-print hidden lg:flex w-full max-w-[820px] flex-wrap items-center gap-2.5 mb-3">
+        <button
+          id="btn-pdf-desktop"
+          type="button"
+          class="flex-1 min-w-[160px] bg-accent hover:bg-[#c84d2a] text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-sm transition cursor-pointer"
+        >
+          📄 تحميل PDF
+        </button>
+        <button
+          id="btn-wa-desktop"
+          type="button"
+          class="flex-1 min-w-[160px] bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-sm transition cursor-pointer"
+        >
+          💬 نسخ للواتساب
+        </button>
+        <button
+          id="btn-print-desktop"
+          type="button"
+          class="bg-white hover:bg-cream text-darkolive border border-subtle font-bold py-2.5 px-4 rounded-xl text-sm transition cursor-pointer"
+        >
+          🖨️ طباعة
+        </button>
+      </div>
+
+      <!-- Official A4 Offer Card -->
+      <article id="offer-card" class="w-full max-w-[820px] bg-white rounded-2xl border border-subtle shadow-md p-3.5 sm:p-6">
+
+        <!-- 1. Header Band -->
+        <header class="pdf-section bg-darkolive text-white rounded-2xl p-4 sm:p-5 mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="images/ixora-logo.png" alt="IXORA Residence" class="h-10 sm:h-11 w-auto object-contain" />
+            <span class="text-white/30">|</span>
+            <img src="images/jora-logo.png" alt="Jora Developments" class="h-6 sm:h-7 w-auto object-contain" />
+          </div>
+
+          <div class="bg-olive/60 border border-white/15 rounded-xl px-3.5 py-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+            <div><span class="text-cream/75">العمارة:</span> <strong id="offer-building" class="text-white num text-sm">A6</strong></div>
+            <span class="text-white/25">|</span>
+            <div><span class="text-cream/75">الكود:</span> <strong id="offer-code" class="text-white num text-sm">G01</strong></div>
+            <span class="text-white/25">|</span>
+            <div><span class="text-cream/75">الدور:</span> <strong id="offer-floor" class="text-white text-sm">الأرضي</strong></div>
+          </div>
+        </header>
+
+        <!-- 2. 4 Summary KPI Cards -->
+        <section class="pdf-section grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+          <div class="bg-cream border border-subtle rounded-xl p-3 text-center">
+            <div class="text-[11px] text-olive font-bold">المساحة</div>
+            <div class="text-base sm:text-lg font-extrabold text-darkolive mt-0.5 inline-flex items-baseline justify-center gap-1.5">
+              <span id="kpi-area" class="num">161</span> <span>م²</span>
+            </div>
+            <div id="kpi-garden" class="inline-block mt-1 text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+              +G 71 م² جاردن
+            </div>
+          </div>
+          <div class="bg-cream border border-subtle rounded-xl p-3 text-center">
+            <div class="text-[11px] text-olive font-bold">الغرف</div>
+            <div id="kpi-rooms" class="text-base sm:text-lg font-extrabold text-darkolive mt-0.5">3 غرف</div>
+            <div class="text-[10px] text-gray-500 mt-1">نصف تشطيب</div>
+          </div>
+          <div class="bg-cream border border-subtle rounded-xl p-3 text-center">
+            <div class="text-[11px] text-olive font-bold">السعر الإجمالي</div>
+            <div class="text-base sm:text-lg font-extrabold text-accent mt-0.5 inline-flex items-baseline justify-center gap-1.5">
+              <span id="kpi-price" class="num">6,278,500</span> <span class="text-xs font-bold">ج.م</span>
+            </div>
+            <div class="text-[10px] text-gray-500 mt-1">بعد الخصم</div>
+          </div>
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 text-center flex flex-col justify-center">
+            <div class="text-[11px] text-emerald-800 font-bold">Underground Parking</div>
+            <div class="text-base sm:text-lg font-extrabold text-emerald-700 num mt-0.5">Included</div>
+            <div class="text-[10px] text-emerald-700/80 mt-1">شامل الجراج</div>
+          </div>
+        </section>
+
+        <!-- 3. Layout & Net Dimensions Section -->
+        <section class="pdf-section mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2" dir="rtl">
+            <h2 class="text-sm font-extrabold text-darkolive leading-normal">مخطط الوحدة والأبعاد الصافية</h2>
+            <div id="layout-actions-uploaded" class="no-print hidden items-center gap-2">
+              <label class="inline-flex items-center gap-1 text-[11px] font-bold text-darkolive bg-cream hover:bg-subtle border border-subtle px-2.5 py-1.5 rounded-lg cursor-pointer transition">
+                <span>تغيير الصورة</span>
+                <input id="layout-upload-change" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="btn-delete-layout" type="button" class="text-[11px] font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 px-2.5 py-1.5 rounded-lg cursor-pointer transition">
+                حذف
+              </button>
+            </div>
+          </div>
+
+          <!-- Uploaded / Auto-Linked Image Frame -->
+          <div id="uploaded-frame" class="hidden relative bg-white border border-subtle rounded-2xl p-2 overflow-hidden">
+            <img id="uploaded-layout-img" src="" alt="Unit Layout" class="w-full max-h-[360px] object-contain mx-auto rounded-xl" />
+            <div id="uploaded-overlay-badge" class="absolute top-3 right-3 bg-darkolive/95 text-white px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold shadow-md border border-white/15 num">
+              Building: A6 - Code: G01 | Area: 161 m²
+            </div>
+          </div>
+
+          <!-- Room Dimensions Grid (Fallback when no image available) -->
+          <div id="placeholder-frame" class="bg-cream border border-subtle rounded-2xl p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-subtle">
+              <div class="text-xs font-bold text-darkolive">
+                الأبعاد الصافية لمساحة <span id="placeholder-area-label" class="num text-olive">161 m²</span>
+              </div>
+              <label class="no-print inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-olive hover:bg-darkolive px-3 py-1.5 rounded-lg cursor-pointer transition shadow-sm">
+                <span>📷 رفع صورة Layout</span>
+                <input id="layout-upload" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div id="rooms-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-xs"></div>
+          </div>
+        </section>
+
+        <!-- 4. Financial Summary Strip -->
+        <section class="pdf-section bg-cream border border-subtle rounded-2xl p-3 mb-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">
+          <div class="bg-white rounded-xl p-2.5 border border-subtle/80">
+            <div class="text-[11px] text-gray-500 font-semibold">إجمالي السعر</div>
+            <div id="fin-price" class="text-base font-extrabold text-darkolive mt-0.5 inline-flex items-baseline justify-center gap-1.5">
+              <span class="num">6,278,500</span> <span>ج.م</span>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 border border-subtle/80">
+            <div class="text-[11px] text-gray-500 font-semibold">الصيانة ( 8% )</div>
+            <div id="fin-maint" class="text-base font-extrabold text-darkolive mt-0.5 inline-flex items-baseline justify-center gap-1.5">
+              <span class="num">502,280</span> <span>ج.م</span>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 border border-emerald-200">
+            <div class="text-[11px] text-emerald-700 font-semibold">Underground Parking</div>
+            <div class="text-base font-extrabold text-emerald-700 num mt-0.5">Included</div>
+          </div>
+        </section>
+
+        <!-- 5. 3 Detailed Payment Plans -->
+        <section class="pdf-section mb-4">
+          <h2 class="text-sm font-extrabold text-darkolive mb-2.5">أنظمة السداد المتاحة</h2>
+          <div id="plans-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- 6. Clean Delivery & Legal Footer (No amenities/services strip) -->
+        <footer class="pdf-section bg-cream border border-subtle rounded-2xl p-3" dir="rtl">
+          <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] text-olive font-semibold">
+            <div class="text-right">
+              <span>الاستلام:</span>
+              <strong class="text-darkolive mr-1">نصف تشطيب خلال سنتين ونصف</strong>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-white px-2.5 py-1 rounded-full border border-subtle text-darkolive inline-flex items-center gap-1">القرار الوزاري ✓</span>
+              <span class="bg-white px-2.5 py-1 rounded-full border border-subtle text-darkolive inline-flex items-center gap-1">رخصة الحفر ✓</span>
+              <span class="bg-white px-2.5 py-1 rounded-full border border-subtle text-darkolive inline-flex items-center gap-1">رخصة البناء ✓</span>
+            </div>
+          </div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <!-- Sticky Bottom Action Bar for Mobile (< lg) -->
+  <div class="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-subtle px-3 py-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+    <div class="flex items-center gap-2.5 max-w-lg mx-auto">
+      <button
+        id="btn-wa-mobile"
+        type="button"
+        class="flex-1 bg-[#25D366] active:scale-[0.98] text-white font-extrabold py-3 px-4 rounded-xl text-sm shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5"
+      >
+        <span>💬 نسخ للواتساب</span>
+      </button>
+      <button
+        id="btn-pdf-mobile"
+        type="button"
+        class="flex-1 bg-accent active:scale-[0.98] text-white font-extrabold py-3 px-4 rounded-xl text-sm shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5"
+      >
+        <span>📄 تحميل PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden no-print fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 bg-darkolive text-white px-5 py-2.5 rounded-xl shadow-lg text-sm font-bold z-50 border border-white/15 whitespace-nowrap">
+    تم النسخ بنجاح ✅
+  </div>
+
+  <script>
+    // ALL 68 AVAILABLE UNITS
+    var UNITS = [
+      {"b":"A6","c":"G01","f":0,"r":3,"a":161,"g":71,"pm":33500,"p":6278500},
+      {"b":"A6","c":"G04","f":0,"r":2,"a":111,"g":150,"pm":33000,"p":5338000},
+      {"b":"A6","c":"T11","f":1,"r":3,"a":161,"g":0,"pm":34000,"p":5649000},
+      {"b":"A6","c":"T21","f":2,"r":3,"a":161,"g":0,"pm":34000,"p":5649000},
+      {"b":"A6","c":"T31","f":3,"r":3,"a":161,"g":0,"pm":34000,"p":5649000},
+      {"b":"A6","c":"T41","f":4,"r":3,"a":161,"g":0,"pm":32500,"p":5407500},
+      {"b":"A11","c":"T16","f":1,"r":3,"a":161,"g":0,"pm":33500,"p":5568500},
+      {"b":"A11","c":"T23","f":2,"r":2,"a":111,"g":0,"pm":34000,"p":3949000},
+      {"b":"A11","c":"T43","f":4,"r":2,"a":111,"g":0,"pm":32500,"p":3782500},
+      {"b":"A11","c":"T46","f":4,"r":3,"a":161,"g":0,"pm":32500,"p":5407500},
+      {"b":"A12","c":"T41","f":4,"r":3,"a":161,"g":0,"pm":32500,"p":5407500},
+      {"b":"A12","c":"T42","f":4,"r":3,"a":159,"g":0,"pm":32500,"p":5342500},
+      {"b":"A12","c":"T43","f":4,"r":3,"a":159,"g":0,"pm":32500,"p":5342500},
+      {"b":"A12","c":"T44","f":4,"r":3,"a":166,"g":0,"pm":32500,"p":5570000},
+      {"b":"B7","c":"G03","f":0,"r":3,"a":147,"g":53,"pm":33500,"p":5629500},
+      {"b":"B8","c":"T13","f":1,"r":3,"a":149,"g":0,"pm":34000,"p":5241000},
+      {"b":"B8","c":"T22","f":2,"r":3,"a":149,"g":0,"pm":34000,"p":5241000},
+      {"b":"B8","c":"T43","f":4,"r":3,"a":149,"g":0,"pm":32500,"p":5017500},
+      {"b":"B9","c":"T12","f":1,"r":3,"a":149,"g":0,"pm":34000,"p":5241000},
+      {"b":"B9","c":"T13","f":1,"r":3,"a":149,"g":0,"pm":34000,"p":5241000},
+      {"b":"B9","c":"T23","f":2,"r":3,"a":149,"g":0,"pm":34000,"p":5241000},
+      {"b":"B9","c":"T42","f":4,"r":3,"a":149,"g":0,"pm":32500,"p":5017500},
+      {"b":"B9","c":"T43","f":4,"r":3,"a":149,"g":0,"pm":32500,"p":5017500},
+      {"b":"A19","c":"T15","f":1,"r":3,"a":161,"g":0,"pm":33500,"p":5568500},
+      {"b":"A19","c":"T22","f":2,"r":3,"a":165,"g":0,"pm":33500,"p":5702500},
+      {"b":"A19","c":"T25","f":2,"r":3,"a":161,"g":0,"pm":33500,"p":5568500},
+      {"b":"A19","c":"T35","f":3,"r":3,"a":161,"g":0,"pm":33500,"p":5568500},
+      {"b":"A19","c":"T42","f":4,"r":3,"a":166,"g":0,"pm":32000,"p":5487000},
+      {"b":"A19","c":"T43","f":4,"r":3,"a":159,"g":0,"pm":32500,"p":5342500},
+      {"b":"A19","c":"T44","f":4,"r":3,"a":159,"g":0,"pm":32500,"p":5342500},
+      {"b":"A19","c":"T45","f":4,"r":3,"a":161,"g":0,"pm":32500,"p":5407500},
+      {"b":"A20","c":"T11","f":1,"r":3,"a":161,"g":0,"pm":33500,"p":5568500},
+      {"b":"A20","c":"T13","f":1,"r":3,"a":139,"g":0,"pm":33500,"p":4831500},
+      {"b":"A20","c":"T14","f":1,"r":2,"a":111,"g":0,"pm":33750,"p":3921250},
+      {"b":"A20","c":"T41","f":4,"r":3,"a":161,"g":0,"pm":32000,"p":5327000},
+      {"b":"A20","c":"T44","f":4,"r":2,"a":111,"g":0,"pm":32250,"p":3754750},
+      {"b":"C13","c":"T11","f":1,"r":3,"a":149,"g":0,"pm":34500,"p":5315500},
+      {"b":"C13","c":"T14","f":1,"r":3,"a":173,"g":0,"pm":34500,"p":6143500},
+      {"b":"C13","c":"T21","f":2,"r":3,"a":149,"g":0,"pm":34500,"p":5315500},
+      {"b":"C13","c":"T22","f":2,"r":3,"a":157,"g":0,"pm":34000,"p":5513000},
+      {"b":"C13","c":"T25","f":2,"r":3,"a":173,"g":0,"pm":34500,"p":6143500},
+      {"b":"C13","c":"T31","f":3,"r":3,"a":149,"g":0,"pm":34500,"p":5315500},
+      {"b":"C13","c":"T32","f":3,"r":3,"a":157,"g":0,"pm":34000,"p":5513000},
+      {"b":"C13","c":"T41","f":4,"r":3,"a":149,"g":0,"pm":33000,"p":5092000},
+      {"b":"C13","c":"T42","f":4,"r":3,"a":157,"g":0,"pm":32500,"p":5277500},
+      {"b":"C13","c":"T43","f":4,"r":2,"a":111,"g":0,"pm":32750,"p":3810250},
+      {"b":"C13","c":"T45","f":4,"r":3,"a":173,"g":0,"pm":33000,"p":5884000},
+      {"b":"C14","c":"G01","f":0,"r":3,"a":149,"g":40,"pm":33000,"p":5492000},
+      {"b":"C14","c":"G02","f":0,"r":3,"a":149,"g":40,"pm":32500,"p":5417500},
+      {"b":"C14","c":"G03","f":0,"r":3,"a":149,"g":40,"pm":32500,"p":5417500},
+      {"b":"C14","c":"T11","f":1,"r":3,"a":149,"g":0,"pm":33500,"p":5166500},
+      {"b":"C14","c":"T14","f":1,"r":3,"a":149,"g":0,"pm":33500,"p":5166500},
+      {"b":"C14","c":"T41","f":4,"r":3,"a":149,"g":0,"pm":33500,"p":5166500},
+      {"b":"C14","c":"T42","f":4,"r":3,"a":149,"g":0,"pm":32500,"p":5017500},
+      {"b":"C14","c":"T43","f":4,"r":3,"a":149,"g":0,"pm":32500,"p":5017500},
+      {"b":"C14","c":"T44","f":4,"r":3,"a":149,"g":0,"pm":33000,"p":5092000},
+      {"b":"C15","c":"G02","f":0,"r":3,"a":173,"g":36,"pm":34000,"p":6417000},
+      {"b":"C15","c":"T13","f":1,"r":3,"a":173,"g":0,"pm":34000,"p":6057000},
+      {"b":"C15","c":"T15","f":1,"r":3,"a":157,"g":0,"pm":34000,"p":5513000},
+      {"b":"C15","c":"T16","f":1,"r":3,"a":149,"g":0,"pm":34500,"p":5315500},
+      {"b":"C15","c":"T22","f":2,"r":3,"a":173,"g":0,"pm":34500,"p":6143500},
+      {"b":"C15","c":"T25","f":2,"r":3,"a":157,"g":0,"pm":34000,"p":5513000},
+      {"b":"C15","c":"T32","f":3,"r":3,"a":173,"g":0,"pm":34500,"p":6143500},
+      {"b":"C15","c":"T35","f":3,"r":3,"a":157,"g":0,"pm":34000,"p":5513000},
+      {"b":"C15","c":"T42","f":4,"r":3,"a":173,"g":0,"pm":33000,"p":5884000},
+      {"b":"C15","c":"T44","f":4,"r":2,"a":111,"g":0,"pm":32750,"p":3810250},
+      {"b":"C15","c":"T45","f":4,"r":3,"a":157,"g":0,"pm":32750,"p":5316750},
+      {"b":"C15","c":"T46","f":4,"r":3,"a":149,"g":0,"pm":33000,"p":5092000}
+    ];
+
+    // NET ROOM DIMENSIONS BY AREA (plus specific Garden variant overrides)
+    var DIMS = {
+      "111": [["Entrance","3.70×1.35m"],["Kitchen","3.70×1.90m"],["Living & Dining","5.90×4.20m"],["Terrace","4.10×1.50m"],["Bathroom 1","2.60×1.30m"],["Corridor","5.35×1.20m"],["Bedroom 1","3.75×3.60m"],["Bathroom 2","1.95×1.80m"],["Bedroom 2","3.90×3.75m"]],
+      "111_150": [["Entrance","3.70×1.35m"],["Kitchen","3.70×1.90m"],["Living & Dining","5.90×4.20m"],["Terrace","4.10×1.50m"],["Bathroom 1","2.60×1.30m"],["Corridor","5.35×1.20m"],["Bedroom 1","3.75×3.60m"],["Bathroom 2","1.95×1.80m"],["Bedroom 2","3.90×3.75m"]],
+      "139": [["Living & Dining","7.30×3.75m"],["Kitchen","3.10×2.50m"],["Terrace","3.75×1.40m"],["Bathroom 1","2.00×1.50m"],["Bathroom 2","2.50×1.75m"],["Bedroom 1","3.70×3.60m"],["Bedroom 2","3.70×3.60m"],["Master Bedroom","4.40×3.65m"],["Dressing","1.65×1.65m"],["Bathroom 3","2.00×1.65m"]],
+      "147": [["Living & Dining","8.20×3.65m"],["Terrace 1","3.95×1.20m"],["Bathroom 1","1.70×1.55m"],["Kitchen","2.70×2.60m"],["Bathroom 2","2.60×1.70m"],["Corridor","5.30×1.15m"],["Bedroom 1","3.80×3.60m"],["Bedroom 2","3.80×3.70m"],["Master Bedroom","4.75×3.70m"],["Terrace 2","1.70×1.50m"],["Dressing","1.70×1.70m"],["Bathroom 3","2.05×1.70m"]],
+      "149": [["Living & Dining","7.70×3.70m"],["Lobby","1.75×1.10m"],["Bathroom 1","1.75×1.55m"],["Corridor","5.60×1.15m"],["Kitchen","2.80×2.60m"],["Bathroom 2","2.60×1.90m"],["Bedroom 1","3.80×3.75m"],["Bedroom 2","3.80×3.80m"],["Master Bedroom","4.75×3.80m"],["Dressing","1.70×1.70m"],["Bathroom 3","2.15×1.70m"],["Terrace 1","1.95×1.50m"],["Terrace 2","3.80×1.50m"]],
+      "157": [["Living & Dining","8.65×3.80m"],["Terrace 1","3.80×1.50m"],["Bathroom 1","2.05×1.80m"],["Corridor","5.60×1.15m"],["Kitchen","2.80×2.60m"],["Bathroom 2","2.60×1.90m"],["Bedroom 1","3.80×3.75m"],["Bedroom 2","3.80×3.80m"],["Master Bedroom","4.70×3.80m"],["Terrace 2","1.95×1.50m"],["Dressing","1.70×1.70m"],["Bathroom 3","2.15×1.70m"]],
+      "159": [["Dining","3.50×3.15m"],["Living 1","5.65×3.85m"],["Terrace 1","3.55×1.50m"],["Bathroom 1","2.25×1.20m"],["Corridor","5.00×1.15m"],["Living 2","3.60×2.00m"],["Bedroom 1","3.80×3.70m"],["Bedroom 2","3.80×3.70m"],["Kitchen","3.15×2.50m"],["Bathroom 2","3.15×1.60m"],["Master Bedroom","3.70×3.70m"],["Terrace 2","1.60×1.40m"],["Dressing","1.90×1.55m"],["Bathroom 3","2.10×1.90m"]],
+      "161": [["Entrance","3.70×1.30m"],["Kitchen","3.70×1.90m"],["Living & Dining","8.00×3.70m"],["Terrace 1","3.60×1.50m"],["Bathroom 1","2.05×1.30m"],["Corridor","5.65×1.15m"],["Bedroom 1","3.70×3.70m"],["Bathroom 2","3.10×1.70m"],["Laundry","1.60×1.20m"],["Bedroom 2","3.80×3.70m"],["Terrace 2","3.60×1.15m"],["Master Bedroom","4.95×3.60m"],["Dressing","1.90×1.75m"],["Bathroom 3","1.90×1.75m"]],
+      "161_71": [["Entrance","3.70×1.30m"],["Kitchen","3.70×1.90m"],["Living & Dining","8.00×3.70m"],["Terrace 1","3.60×1.50m"],["Lobby","1.30×1.10m"],["Bathroom 1","2.05×1.30m"],["Corridor 1","2.95×1.15m"],["Bedroom 1","3.70×3.70m"],["Corridor 2","2.70×1.20m"],["Bathroom 2","3.10×1.70m"],["Laundry","1.60×1.20m"],["Bedroom 2","3.80×3.70m"],["Terrace 2","7.35×1.15m"],["Master Bedroom","3.80×3.60m"],["Dressing","1.90×1.75m"],["Bathroom 3","1.90×1.75m"]],
+      "165": [["Entrance","3.70×1.30m"],["Kitchen","3.70×1.90m"],["Living & Dining","8.00×3.70m"],["Terrace 1","3.60×1.50m"],["Bathroom 1","2.45×1.30m"],["Bedroom 1","3.80×3.70m"],["Bathroom 2","3.50×1.70m"],["Laundry","2.00×1.20m"],["Bedroom 2","3.80×3.70m"],["Terrace 2","3.70×1.15m"],["Master Bedroom","4.95×3.80m"],["Dressing","1.90×1.70m"],["Bathroom 3","1.90×1.70m"]],
+      "166": [["Entrance","3.70×1.30m"],["Kitchen","3.70×1.90m"],["Living & Dining","8.00×3.70m"],["Terrace 1","3.60×1.50m"],["Bathroom 1","2.45×1.30m"],["Bedroom 1","3.70×3.70m"],["Bathroom 2","3.50×1.70m"],["Laundry","2.00×1.20m"],["Bedroom 2","3.80×3.70m"],["Terrace 2","3.70×1.15m"],["Master Bedroom","4.95×3.80m"],["Dressing","1.90×1.70m"],["Bathroom 3","1.90×1.70m"]],
+      "173": [["Living 1 & Dining","7.05×4.10m"],["Terrace 1","4.10×1.50m"],["Bathroom 1","2.40×1.35m"],["Kitchen","3.20×2.60m"],["Bathroom 2","2.60×2.00m"],["Living 2","3.70×2.40m"],["Bedroom 1","3.80×3.70m"],["Bedroom 2","3.80×3.80m"],["Terrace 2","3.80×1.50m"],["Master Bedroom","4.70×3.80m"],["Dressing","1.95×1.70m"],["Bathroom 3","2.10×1.95m"]],
+      "173_36": [["Entrance","1.75×0.65m"],["Living 1 & Dining","7.05×4.10m"],["Terrace 1","4.10×1.50m"],["Lobby 1","1.35×1.10m"],["Bathroom 1","2.40×1.35m"],["Kitchen","3.20×2.60m"],["Bathroom 2","2.60×2.00m"],["Living 2","3.70×2.40m"],["Bedroom 1","3.80×3.70m"],["Lobby 2","1.90×1.50m"],["Bedroom 2","3.80×3.80m"],["Terrace 2","3.80×1.50m"],["Master Bedroom","4.70×3.80m"],["Dressing","1.95×1.70m"],["Bathroom 3","2.10×1.95m"]]
+    };
+
+    var state = {
+      selected: UNITS[0],
+      gardenOnly: false,
+      mobileView: 'list' // 'list' | 'offer'
+    };
+
+    function fmt(n) {
+      return Math.round(n).toLocaleString('en-US');
+    }
+
+    function floorName(f) {
+      var names = { 0: 'الأرضي', 1: 'الأول', 2: 'الثاني', 3: 'الثالث', 4: 'الرابع' };
+      return names[f] || String(f);
+    }
+
+    function layoutKey(u) {
+      return u.g > 0 ? u.a + '_' + u.g : String(u.a);
+    }
+
+    function getLayoutImagePath(u) {
+      var key = layoutKey(u);
+      if (window.INLINE_LAYOUTS && window.INLINE_LAYOUTS[key]) {
+        return window.INLINE_LAYOUTS[key];
+      }
+      var availableImages = [
+        '111', '111_150', '139', '147_53', '149', '149_40',
+        '157', '159', '161', '161_71', '166', '173', '173_36'
+      ];
+      if (availableImages.indexOf(key) !== -1) {
+        return 'images/' + key + '.jpg';
+      }
+      return null;
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function() {
+        el.classList.add('hidden');
+      }, 2600);
+    }
+
+    function setMobileView(view) {
+      state.mobileView = view;
+      var listSec = document.getElementById('list-section');
+      var offerSec = document.getElementById('offer-section');
+      var tabList = document.getElementById('tab-list');
+      var tabOffer = document.getElementById('tab-offer');
+
+      if (window.innerWidth >= 1024) {
+        listSec.classList.remove('hidden');
+        offerSec.classList.remove('hidden');
+        offerSec.classList.add('flex');
+        return;
+      }
+
+      if (view === 'offer') {
+        listSec.classList.add('hidden');
+        offerSec.classList.remove('hidden');
+        offerSec.classList.add('flex');
+        tabOffer.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-white text-darkolive shadow-sm';
+        tabList.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-transparent text-cream/85 border border-white/15';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        offerSec.classList.add('hidden');
+        offerSec.classList.remove('flex');
+        listSec.classList.remove('hidden');
+        tabList.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-white text-darkolive shadow-sm';
+        tabOffer.className = 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-transparent text-cream/85 border border-white/15';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function populateDropdowns() {
+      var bSel = document.getElementById('filter-building');
+      var buildings = [];
+      for (var i = 0; i < UNITS.length; i++) {
+        if (buildings.indexOf(UNITS[i].b) === -1) buildings.push(UNITS[i].b);
+      }
+      for (var j = 0; j < buildings.length; j++) {
+        bSel.add(new Option('عمارة ' + buildings[j], buildings[j]));
+      }
+    }
+
+    function renderUnitsList() {
+      var q = document.getElementById('search-input').value.trim().toLowerCase();
+      var b = document.getElementById('filter-building').value;
+      var f = document.getElementById('filter-floor').value;
+      var r = document.getElementById('filter-rooms').value;
+
+      var matched = [];
+      for (var i = 0; i < UNITS.length; i++) {
+        var u = UNITS[i];
+        var hay = (u.b + ' ' + u.c + ' ' + u.b + '-' + u.c + ' ' + u.a).toLowerCase();
+        if (q && hay.indexOf(q) === -1) continue;
+        if (b && u.b !== b) continue;
+        if (f !== '' && String(u.f) !== f) continue;
+        if (r && String(u.r) !== r) continue;
+        if (state.gardenOnly && u.g <= 0) continue;
+        matched.push(u);
+      }
+
+      document.getElementById('match-count').textContent = String(matched.length);
+      document.getElementById('live-counter').textContent = String(matched.length);
+      document.getElementById('tab-count').textContent = String(matched.length);
+      document.getElementById('mobile-header-badge').textContent = matched.length + ' وحدة';
+
+      var listEl = document.getElementById('units-list');
+      listEl.innerHTML = '';
+
+      if (matched.length === 0) {
+        listEl.innerHTML = '<div class="text-center py-10 text-xs font-semibold text-gray-500">لا توجد وحدات مطابقة للفلاتر الحالية</div>';
+        return;
+      }
+
+      for (var j = 0; j < matched.length; j++) {
+        (function(unit) {
+          var isSelected = state.selected && state.selected.b === unit.b && state.selected.c === unit.c;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-right p-3.5 rounded-2xl border border-subtle bg-white active:scale-[0.99] hover:bg-cream transition cursor-pointer flex items-center justify-between gap-2 ' + (isSelected ? 'unit-active' : '');
+          btn.onclick = function() {
+            selectUnit(unit, true);
+          };
+
+          var gardenBadge = unit.g > 0
+            ? '<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">+G ' + unit.g + ' م² جاردن</span>'
+            : '';
+
+          btn.innerHTML =
+            '<div class="min-w-0">' +
+              '<div class="flex items-center gap-2 flex-wrap">' +
+                '<span class="font-extrabold text-sm sm:text-base text-darkolive num">' + unit.b + ' - ' + unit.c + '</span>' +
+                gardenBadge +
+              '</div>' +
+              '<div class="text-xs text-gray-500 mt-1">' +
+                floorName(unit.f) + '  &bull;  ' + unit.r + ' غرف  &bull;  <span class="num font-semibold text-darkolive">' + unit.a + '</span> م²' +
+              '</div>' +
+            '</div>' +
+            '<div class="text-left shrink-0">' +
+              '<div class="text-sm font-extrabold text-accent"><span class="num">' + fmt(unit.p) + '</span> <span class="text-[11px] font-bold">ج.م</span></div>' +
+              '<div class="text-[10px] text-gray-400">بعد الخصم</div>' +
+            '</div>';
+
+          listEl.appendChild(btn);
+        })(matched[j]);
+      }
+    }
+
+    function renderLayoutSection(u) {
+      var key = layoutKey(u);
+      var saved = null;
+      try {
+        saved = localStorage.getItem('ixora_layout_' + key);
+      } catch (e) {}
+
+      var imgSrc = saved || getLayoutImagePath(u);
+
+      var uploadedFrame = document.getElementById('uploaded-frame');
+      var placeholderFrame = document.getElementById('placeholder-frame');
+      var uploadedActions = document.getElementById('layout-actions-uploaded');
+
+      if (imgSrc) {
+        var layoutImg = document.getElementById('uploaded-layout-img');
+        // Set CORS mode before assigning the source so html2canvas can safely
+        // export the image to a canvas (avoids the toDataURL security error).
+                layoutImg.src = imgSrc;
+        document.getElementById('uploaded-overlay-badge').textContent =
+          'Building: ' + u.b + ' - Code: ' + u.c + ' | Area: ' + u.a + ' m²' + (u.g > 0 ? ' + ' + u.g + ' m² Garden' : '');
+        uploadedFrame.classList.remove('hidden');
+        placeholderFrame.classList.add('hidden');
+        uploadedActions.classList.remove('hidden');
+        uploadedActions.classList.add('flex');
+      } else {
+        document.getElementById('placeholder-area-label').textContent =
+          u.a + ' m²' + (u.g > 0 ? ' + ' + u.g + ' m² Garden' : '');
+
+        var gridHtml = '';
+        if (u.g > 0) {
+          gridHtml +=
+            '<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex flex-col justify-center">' +
+              '<span class="font-bold text-emerald-900">🌿 Private Garden</span>' +
+              '<span class="text-[11px] font-bold text-emerald-700 num mt-0.5">' + u.g + ' m²</span>' +
+            '</div>';
+        }
+        var rooms = DIMS[key] || DIMS[String(u.a)] || [];
+        for (var i = 0; i < rooms.length; i++) {
+          gridHtml +=
+            '<div class="bg-white border border-subtle rounded-xl p-2.5 flex flex-col justify-center">' +
+              '<span class="font-bold text-darkolive text-[11px]">' + rooms[i][0] + '</span>' +
+              '<span class="text-[11px] text-gray-500 num mt-0.5">' + rooms[i][1] + '</span>' +
+            '</div>';
+        }
+        document.getElementById('rooms-grid').innerHTML = gridHtml;
+
+        uploadedFrame.classList.add('hidden');
+        placeholderFrame.classList.remove('hidden');
+        uploadedActions.classList.add('hidden');
+        uploadedActions.classList.remove('flex');
+      }
+    }
+
+    function handleLayoutUpload(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file || !state.selected) return;
+      var reader = new FileReader();
+      reader.onload = function(evt) {
+        var key = layoutKey(state.selected);
+        try {
+          localStorage.setItem('ixora_layout_' + key, evt.target.result);
+          showToast('تم حفظ صورة الـ Layout بنجاح ✅');
+        } catch (err) {
+          showToast('الصورة كبيرة، تم عرضها مؤقتاً');
+        }
+        renderLayoutSection(state.selected);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function selectUnit(u, switchToOfferOnMobile) {
+      state.selected = u;
+      renderUnitsList();
+
+      document.getElementById('tab-unit-code').textContent = u.b + '-' + u.c;
+      document.getElementById('mobile-back-code').textContent = u.b + '-' + u.c;
+
+      // Header Band
+      document.getElementById('offer-building').textContent = u.b;
+      document.getElementById('offer-code').textContent = u.c;
+      document.getElementById('offer-floor').textContent = floorName(u.f);
+
+      // KPI Strip
+      document.getElementById('kpi-area').textContent = String(u.a);
+      var kpiGarden = document.getElementById('kpi-garden');
+      if (u.g > 0) {
+        kpiGarden.textContent = '+G ' + u.g + ' م² جاردن';
+        kpiGarden.classList.remove('hidden');
+      } else {
+        kpiGarden.classList.add('hidden');
+      }
+      document.getElementById('kpi-rooms').textContent = u.r + ' غرف';
+      document.getElementById('kpi-price').textContent = fmt(u.p);
+
+      // Layout Section
+      renderLayoutSection(u);
+
+      // Financial Summary
+      var maint = Math.round(u.p * 0.08);
+      document.getElementById('fin-price').innerHTML = '<span class="num">' + fmt(u.p) + '</span> <span>ج.م</span>';
+      document.getElementById('fin-maint').innerHTML = '<span class="num">' + fmt(maint) + '</span> <span>ج.م</span>';
+
+      // 3 Detailed Payment Plans
+      var plans = [
+        { title: '5% مقدم — 6 سنوات', sub: '72 شهر / 24 قسط ربع سنوي', rate: 0.05, months: 72, quarters: 24, hl: false },
+        { title: '10% مقدم — 7 سنوات', sub: '84 شهر / 28 قسط ربع سنوي', rate: 0.10, months: 84, quarters: 28, hl: true },
+        { title: '15% مقدم — 8 سنوات', sub: '96 شهر / 32 قسط ربع سنوي', rate: 0.15, months: 96, quarters: 32, hl: false }
+      ];
+
+      var plansHtml = '';
+      for (var i = 0; i < plans.length; i++) {
+        var pl = plans[i];
+        var down = Math.round(u.p * pl.rate);
+        var rest = u.p * (1 - pl.rate);
+        var monthly = Math.round(rest / pl.months);
+        var quarterly = Math.round(rest / pl.quarters);
+        var cardClass = pl.hl
+          ? 'pdf-section bg-[#EEF2EE] border-2 border-olive rounded-2xl p-4 shadow-sm'
+          : 'pdf-section bg-white border border-subtle rounded-2xl p-4';
+
+        plansHtml +=
+          '<div class="' + cardClass + '" dir="rtl">' +
+            '<div class="text-sm font-extrabold text-darkolive">' + pl.title + '</div>' +
+            '<div class="text-[11px] text-olive font-semibold pb-2.5 mb-2.5 border-b border-subtle">' + pl.sub + '</div>' +
+            '<div class="space-y-2.5 text-xs">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-gray-600 font-semibold">المقدم</span>' +
+                '<strong class="text-accent font-extrabold inline-flex items-baseline gap-1"><span class="num">' + fmt(down) + '</span> <span>ج.م</span></strong>' +
+              '</div>' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-gray-600 font-semibold">القسط الشهري</span>' +
+                '<strong class="text-darkolive font-extrabold inline-flex items-baseline gap-1"><span class="num">' + fmt(monthly) + '</span> <span>ج.م</span></strong>' +
+              '</div>' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-gray-600 font-semibold">القسط الربع سنوي</span>' +
+                '<strong class="text-darkolive font-extrabold inline-flex items-baseline gap-1"><span class="num">' + fmt(quarterly) + '</span> <span>ج.م</span></strong>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+      document.getElementById('plans-grid').innerHTML = plansHtml;
+
+      if (switchToOfferOnMobile && window.innerWidth < 1024) {
+        setMobileView('offer');
+      }
+    }
+
+    async function downloadOfferPDF() {
+      var u = state.selected;
+      if (!u) return;
+
+      var originalCard = document.getElementById('offer-card');
+      if (!originalCard) return;
+
+      var btns = [
+        document.getElementById('btn-pdf-desktop'),
+        document.getElementById('btn-pdf-mobile')
+      ];
+      var origTexts = btns.map(function(b) { return b ? b.innerHTML : ''; });
+      btns.forEach(function(b) {
+        if (!b) return;
+        b.disabled = true;
+        b.classList.add('opacity-75', 'cursor-wait');
+        b.innerHTML = '⏳ جاري تجهيز الـ PDF...';
+      });
+
+      var wrapper = null;
+
+      try {
+        // Load html2pdf from a fallback CDN if needed
+        if (typeof window.html2pdf !== 'function') {
+          await new Promise(function(resolve, reject) {
+            var script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js';
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+          });
+        }
+        if (typeof window.html2pdf !== 'function') {
+          throw new Error('مكتبة PDF لم يتم تحميلها');
+        }
+
+        // Create an isolated clone outside flexbox/RTL layout shifts
+        wrapper = document.createElement('div');
+        wrapper.style.position = 'absolute';
+        wrapper.style.top = '0';
+        wrapper.style.left = '0';
+        wrapper.style.width = '740px';
+        wrapper.style.margin = '0';
+        wrapper.style.padding = '0';
+        wrapper.style.background = '#ffffff';
+        wrapper.style.zIndex = '-9999';
+        wrapper.style.direction = 'ltr';
+
+        var clone = originalCard.cloneNode(true);
+        clone.id = 'offer-card-clone';
+        clone.classList.add('pdf-exporting');
+
+        // Remove non-print controls
+        clone.querySelectorAll('.no-print').forEach(function(el) { el.remove(); });
+
+        // Replace brand logo images in the PDF header with crisp text to prevent CORS/file:// breakage
+        var headerBand = clone.querySelector('header');
+        if (headerBand) {
+          var logoContainer = headerBand.querySelector('div');
+          if (logoContainer && logoContainer.querySelector('img')) {
+            logoContainer.innerHTML =
+              '<div class="flex flex-col text-right">' +
+                '<span class="brand-word text-lg sm:text-xl font-extrabold text-white tracking-widest">IXORA</span>' +
+                '<span class="text-[10px] text-cream/80 font-semibold">Residence &bull; Jora Developments</span>' +
+              '</div>';
+          }
+        }
+
+        // Handle layout image: inline via fetch/blob on http(s) so it embeds cleanly in PDF;
+        // on file://, keep the clean room dimensions grid to avoid tainted canvas errors.
+        var isFileProtocol = window.location.protocol === 'file:';
+        var usedFileFallback = false;
+        var imgs = Array.from(clone.querySelectorAll('img'));
+
+        for (var ii = 0; ii < imgs.length; ii++) {
+          var img = imgs[ii];
+          var src = img.getAttribute('src') || '';
+          var isDataOrBlob = /^data:|^blob:/i.test(src);
+
+          if (isFileProtocol && !isDataOrBlob) {
+            if (img.id === 'uploaded-layout-img') {
+              usedFileFallback = true;
+              var upFrame = clone.querySelector('#uploaded-frame');
+              var phFrame = clone.querySelector('#placeholder-frame');
+              if (upFrame) upFrame.classList.add('hidden');
+              if (phFrame) {
+                phFrame.classList.remove('hidden');
+                var labelArea = clone.querySelector('#placeholder-area-label');
+                if (labelArea) {
+                  labelArea.textContent = u.a + ' m²' + (u.g > 0 ? ' + ' + u.g + ' m² Garden' : '');
+                }
+                var roomsGrid = clone.querySelector('#rooms-grid');
+                if (roomsGrid) {
+                  var key = layoutKey(u);
+                  var gridHtml = '';
+                  if (u.g > 0) {
+                    gridHtml +=
+                      '<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex flex-col justify-center">' +
+                        '<span class="font-bold text-emerald-900">🌿 Private Garden</span>' +
+                        '<span class="text-[11px] font-bold text-emerald-700 num mt-0.5">' + u.g + ' m²</span>' +
+                      '</div>';
+                  }
+                  var rooms = DIMS[key] || DIMS[String(u.a)] || [];
+                  for (var ri = 0; ri < rooms.length; ri++) {
+                    gridHtml +=
+                      '<div class="bg-white border border-subtle rounded-xl p-2.5 flex flex-col justify-center">' +
+                        '<span class="font-bold text-darkolive text-[11px]">' + rooms[ri][0] + '</span>' +
+                        '<span class="text-[11px] text-gray-500 num mt-0.5">' + rooms[ri][1] + '</span>' +
+                      '</div>';
+                  }
+                  roomsGrid.innerHTML = gridHtml;
+                }
+              }
+            }
+            img.remove();
+          } else if (!isFileProtocol && !isDataOrBlob && src) {
+            try {
+              var resp = await fetch(src, { cache: 'no-store' });
+              if (resp.ok) {
+                var blob = await resp.blob();
+                var dataUrl = await new Promise(function(resolve) {
+                  var fr = new FileReader();
+                  fr.onload = function() { resolve(fr.result); };
+                  fr.onerror = function() { resolve(null); };
+                  fr.readAsDataURL(blob);
+                });
+                if (dataUrl) {
+                  img.removeAttribute('crossorigin');
+                  img.src = dataUrl;
+                }
+              }
+            } catch (fetchErr) {
+              img.removeAttribute('crossorigin');
+            }
+          }
+        }
+
+        wrapper.appendChild(clone);
+        document.body.appendChild(wrapper);
+
+        if (document.fonts && document.fonts.ready) {
+          await Promise.race([document.fonts.ready, new Promise(function(r) { setTimeout(r, 2000); })]);
+        }
+
+        var remainingImgs = Array.from(clone.querySelectorAll('img'));
+        await Promise.all(remainingImgs.map(function(img) {
+          if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+          return new Promise(function(resolve) {
+            var done = function() { resolve(); };
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+            setTimeout(done, 2500);
+          });
+        }));
+
+        // Remove any broken images so they never corrupt canvas export
+        remainingImgs.forEach(function(img) {
+          if (!img.complete || img.naturalWidth === 0) {
+            img.remove();
+          }
+        });
+
+        await new Promise(function(r) { setTimeout(r, 250); });
+
+        var area = String(u.a == null ? '' : u.a).replace(/[^0-9.]/g, '');
+        var garden = Number(String(u.g == null ? '' : u.g).replace(/[^0-9.]/g, ''));
+        var filename = area + 'm2' + (garden > 0 ? '_Garden_' + String(garden).replace(/[^0-9.]/g, '') + 'm2' : '') + '.pdf';
+
+        var opt = {
+          margin: [4, 4, 4, 4],
+          filename: filename,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: false,
+            allowTaint: false,
+            logging: false,
+            x: 0,
+            y: 0,
+            scrollX: 0,
+            scrollY: 0,
+            width: 740,
+            windowWidth: 740,
+            backgroundColor: '#ffffff'
+          },
+          jsPDF: {
+            unit: 'mm',
+            format: 'a4',
+            orientation: 'portrait',
+            compress: true
+          }
+        };
+
+        await window.html2pdf().set(opt).from(clone).save();
+        showToast(usedFileFallback ? 'تم تحميل PDF (لإدراج صورة الـ Layout افتح عبر Live Server) ✅' : 'تم تحميل ملف PDF بصورة الـ Layout بنجاح ✅');
+      } catch (err) {
+        console.error('PDF export failed:', err);
+        showToast('المتصفح منع تصدير PDF من file:// — افتح الملف عبر Live Server أو استخدم زر الطباعة');
+      } finally {
+        if (wrapper && wrapper.parentNode) {
+          wrapper.parentNode.removeChild(wrapper);
+        }
+        btns.forEach(function(b, idx) {
+          if (!b) return;
+          b.disabled = false;
+          b.classList.remove('opacity-75', 'cursor-wait');
+          b.innerHTML = origTexts[idx];
+        });
+      }
+    }
+
+    function copyWhatsApp() {
+      var u = state.selected;
+      if (!u) return;
+
+      var dp5 = Math.round(u.p * 0.05);
+      var m5 = Math.round((u.p - dp5) / 72);
+      var q5 = Math.round((u.p - dp5) / 24);
+
+      var dp10 = Math.round(u.p * 0.10);
+      var m10 = Math.round((u.p - dp10) / 84);
+      var q10 = Math.round((u.p - dp10) / 28);
+
+      var dp15 = Math.round(u.p * 0.15);
+      var m15 = Math.round((u.p - dp15) / 96);
+      var q15 = Math.round((u.p - dp15) / 32);
+
+      var gardenTitle = u.g > 0 ? ' + ' + u.g + ' متر جاردن' : '';
+      var gardenArea = u.g > 0 ? ' + ' + u.g + ' م² جاردن' : '';
+
+      var text =
+        '🏗️ *' + u.a + ' متر' + gardenTitle + ' – IXORA RESIDENCE* 🦋\n\n' +
+        '🏡 *تفاصيل الوحدة*\n' +
+        '📐 المساحة: ' + u.a + ' م²' + gardenArea + '\n\n' +
+        '💰 *إجمالي السعر: ' + fmt(u.p) + ' جنيه*\n\n' +
+        '👇 *أنظمة السداد المتاحة*\n\n' +
+        '▫️ *مقدم 5%*\n' +
+        '- المقدم: ' + fmt(dp5) + ' جنيه\n' +
+        '- تقسيط على 6 سنوات\n' +
+        '- القسط الشهري: ' + fmt(m5) + ' جنيه تقريباً\n' +
+        '- القسط الربع سنوي: ' + fmt(q5) + ' جنيه تقريباً\n\n' +
+        '▫️ *مقدم 10%*\n' +
+        '- المقدم: ' + fmt(dp10) + ' جنيه\n' +
+        '- تقسيط على 7 سنوات\n' +
+        '- القسط الشهري: ' + fmt(m10) + ' جنيه تقريباً\n' +
+        '- القسط الربع سنوي: ' + fmt(q10) + ' جنيه تقريباً\n\n' +
+        '▫️ *مقدم 15%*\n' +
+        '- المقدم: ' + fmt(dp15) + ' جنيه\n' +
+        '- تقسيط على 8 سنوات\n' +
+        '- القسط الشهري: ' + fmt(m15) + ' جنيه تقريباً\n' +
+        '- القسط الربع سنوي: ' + fmt(q15) + ' جنيه تقريباً\n\n' +
+        '⏳ الاستلام خلال 30 شهر طبقاً للعقد.\n' +
+        '🏠 نصف تشطيب.\n' +
+        '🚙 السعر شامل باكية الجراج.\n\n' +
+        '📍 حدائق أكتوبر – أمام جامعة زويل مباشرة.\n\n' +
+        '🦋 *IXORA Residence by JORA Developments*';
+
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('تم نسخ رسالة الواتساب بنجاح ✅');
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('filter-building').value = '';
+      document.getElementById('filter-floor').value = '';
+      document.getElementById('filter-rooms').value = '';
+      state.gardenOnly = false;
+      var gBtn = document.getElementById('btn-garden-toggle');
+      gBtn.className = 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-emerald-800 border-emerald-200 hover:bg-emerald-50';
+      renderUnitsList();
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      populateDropdowns();
+
+      // Mobile tab switcher & back button
+      document.getElementById('tab-list').addEventListener('click', function() { setMobileView('list'); });
+      document.getElementById('tab-offer').addEventListener('click', function() { setMobileView('offer'); });
+      document.getElementById('btn-back-list').addEventListener('click', function() { setMobileView('list'); });
+
+      window.addEventListener('resize', function() {
+        setMobileView(state.mobileView);
+      });
+
+      // Filters
+      document.getElementById('search-input').addEventListener('input', renderUnitsList);
+      document.getElementById('filter-building').addEventListener('change', renderUnitsList);
+      document.getElementById('filter-floor').addEventListener('change', renderUnitsList);
+      document.getElementById('filter-rooms').addEventListener('change', renderUnitsList);
+
+      document.getElementById('btn-garden-toggle').addEventListener('click', function() {
+        state.gardenOnly = !state.gardenOnly;
+        this.className = state.gardenOnly
+          ? 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-emerald-700 text-white border-emerald-700 shadow-sm'
+          : 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-emerald-800 border-emerald-200 hover:bg-emerald-50';
+        renderUnitsList();
+      });
+
+      document.getElementById('btn-reset-filters').addEventListener('click', resetFilters);
+
+      // Layout image upload / change / delete
+      document.getElementById('layout-upload').addEventListener('change', handleLayoutUpload);
+      document.getElementById('layout-upload-change').addEventListener('change', handleLayoutUpload);
+      document.getElementById('btn-delete-layout').addEventListener('click', function() {
+        if (!state.selected) return;
+        try { localStorage.removeItem('ixora_layout_' + layoutKey(state.selected)); } catch (e) {}
+        renderLayoutSection(state.selected);
+        showToast('تم حذف صورة الـ Layout');
+      });
+
+      // Action buttons (Desktop + Mobile Sticky Bar)
+      document.getElementById('btn-pdf-desktop').addEventListener('click', downloadOfferPDF);
+      document.getElementById('btn-pdf-mobile').addEventListener('click', downloadOfferPDF);
+      document.getElementById('btn-wa-desktop').addEventListener('click', copyWhatsApp);
+      document.getElementById('btn-wa-mobile').addEventListener('click', copyWhatsApp);
+      document.getElementById('btn-print-desktop').addEventListener('click', function() { window.print(); });
+
+      // Load first unit and render immediately
+      selectUnit(UNITS[0], false);
+      setMobileView(window.innerWidth >= 1024 ? 'offer' : 'list');
+    });
+  </script>
+</body>
+</html>
