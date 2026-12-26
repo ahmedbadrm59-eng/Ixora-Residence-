@@ -83,7 +83,7 @@
       max-width: 740px !important;
       min-width: 740px !important;
       margin: 0 !important;
-      padding: 18px !important;
+      padding: 12px 14px !important;
       box-sizing: border-box !important;
       background: #ffffff !important;
       direction: rtl !important;
@@ -121,7 +121,7 @@
       white-space: nowrap !important;
       font-size: 9px !important;
       padding: 2px 7px !important;
-      margin-top: 3px !important;
+      margin-top: 2px !important;
       color: #065f46 !important;
       background-color: #d1fae5 !important;
     }
@@ -130,14 +130,14 @@
       unicode-bidi: isolate !important;
     }
 
-    /* Compact spacing for single-page A4 PDF */
+    /* Compact spacing so all sections fit neatly on one A4 page without cutting plans */
     .pdf-exporting > header {
-      padding: 10px 14px !important;
-      margin-bottom: 10px !important;
+      padding: 9px 14px !important;
+      margin-bottom: 8px !important;
     }
 
     .pdf-exporting > section {
-      margin-bottom: 10px !important;
+      margin-bottom: 8px !important;
     }
 
     .pdf-exporting > section:nth-of-type(1) {
@@ -145,11 +145,17 @@
     }
 
     .pdf-exporting > section:nth-of-type(1) > div {
-      padding: 7px 6px !important;
+      padding: 6px 6px !important;
+    }
+
+    .pdf-exporting #uploaded-frame {
+      padding: 4px !important;
     }
 
     .pdf-exporting #uploaded-layout-img {
-      max-height: 290px !important;
+      max-height: 255px !important;
+      width: auto !important;
+      max-width: 100% !important;
     }
 
     .pdf-exporting #placeholder-frame {
@@ -161,26 +167,25 @@
     }
 
     .pdf-exporting > section:nth-of-type(3) {
-      padding: 8px !important;
+      padding: 7px 8px !important;
       gap: 6px !important;
     }
 
     .pdf-exporting > section:nth-of-type(3) > div {
-      padding: 6px !important;
+      padding: 5px 6px !important;
     }
 
     .pdf-exporting #plans-grid {
-      gap: 8px !important;
+      gap: 7px !important;
     }
 
     .pdf-exporting #plans-grid > div {
-      padding: 10px 12px !important;
+      padding: 8px 10px !important;
     }
 
     .pdf-exporting > footer {
       display: none !important;
     }
-
 
     .pdf-section {
       break-inside: avoid;
@@ -1123,6 +1128,7 @@
           margin: [3, 3, 3, 3],
           filename: filename,
           image: { type: 'jpeg', quality: 0.98 },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
           html2canvas: {
             scale: 2,
             useCORS: false,
