@@ -114,6 +114,22 @@
       display: none !important;
     }
 
+    .pdf-exporting #kpi-garden {
+      display: inline-block !important;
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      white-space: nowrap !important;
+      font-size: 9px !important;
+      padding: 2px 7px !important;
+      margin-top: 3px !important;
+      color: #065f46 !important;
+      background-color: #d1fae5 !important;
+    }
+    .pdf-exporting #kpi-garden .num {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+
     /* Compact spacing for single-page A4 PDF */
     .pdf-exporting > header {
       padding: 10px 14px !important;
@@ -162,8 +178,9 @@
     }
 
     .pdf-exporting > footer {
-      padding: 8px 12px !important;
+      display: none !important;
     }
+
 
     .pdf-section {
       break-inside: avoid;
@@ -390,7 +407,7 @@
             <div class="text-base sm:text-lg font-extrabold text-darkolive mt-0.5 inline-flex items-baseline justify-center gap-1.5">
               <span id="kpi-area" class="num">161</span> <span>م²</span>
             </div>
-            <div id="kpi-garden" class="inline-block mt-1 text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+            <div id="kpi-garden" class="inline-flex items-center justify-center gap-1 mt-1 text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full whitespace-nowrap" dir="rtl">
               +G 71 م² جاردن
             </div>
           </div>
@@ -789,8 +806,11 @@
         // Set CORS mode before assigning the source so html2canvas can safely
         // export the image to a canvas (avoids the toDataURL security error).
                 layoutImg.src = imgSrc;
-        document.getElementById('uploaded-overlay-badge').textContent =
-          'Building: ' + u.b + ' - Code: ' + u.c + ' | Area: ' + u.a + ' m²' + (u.g > 0 ? ' + ' + u.g + ' m² Garden' : '');
+        var overlayEl = document.getElementById('uploaded-overlay-badge');
+        if (overlayEl) {
+          overlayEl.dataset.fullText = 'Building: ' + u.b + ' - Code: ' + u.c + ' | Area: ' + u.a + ' m²' + (u.g > 0 ? ' + ' + u.g + ' m² Garden' : '');
+          overlayEl.textContent = u.a + ' m²' + (u.g > 0 ? ' + ' + u.g + ' m² Garden' : '');
+        }
         uploadedFrame.classList.remove('hidden');
         placeholderFrame.classList.add('hidden');
         uploadedActions.classList.remove('hidden');
@@ -858,7 +878,7 @@
       document.getElementById('kpi-area').textContent = String(u.a);
       var kpiGarden = document.getElementById('kpi-garden');
       if (u.g > 0) {
-        kpiGarden.textContent = '+G ' + u.g + ' م² جاردن';
+        kpiGarden.textContent = '+' + u.g + ' م² جاردن';
         kpiGarden.classList.remove('hidden');
       } else {
         kpiGarden.classList.add('hidden');
@@ -973,6 +993,18 @@
 
         // Remove non-print controls
         clone.querySelectorAll('.no-print').forEach(function(el) { el.remove(); });
+        clone.querySelectorAll('footer').forEach(function(el) { el.remove(); });
+        var cloneBadge = clone.querySelector('#uploaded-overlay-badge');
+        if (cloneBadge) {
+          cloneBadge.textContent = u.a + ' m²' + (u.g > 0 ? ' + ' + u.g + ' m² Garden' : '');
+          cloneBadge.className = 'absolute top-2.5 right-2.5 bg-darkolive/90 text-white px-2.5 py-1 rounded-md text-[10px] font-bold shadow-sm border border-white/15 num';
+        }
+        var cloneGarden = clone.querySelector('#kpi-garden');
+        if (cloneGarden && u.g > 0) {
+          cloneGarden.classList.remove('hidden');
+          cloneGarden.setAttribute('dir', 'rtl');
+          cloneGarden.textContent = '+' + u.g + ' م² جاردن';
+        }
 
         // Replace brand logo images in the PDF header with crisp text to prevent CORS/file:// breakage
         var headerBand = clone.querySelector('header');
