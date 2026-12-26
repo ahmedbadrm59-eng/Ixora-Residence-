@@ -114,6 +114,25 @@
       display: none !important;
     }
 
+    .pdf-exporting #kpi-garden {
+      display: inline-block !important;
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      white-space: nowrap !important;
+      font-size: 9.5px !important;
+      line-height: 1.35 !important;
+      padding: 2px 8px !important;
+      margin-top: 4px !important;
+      color: #065f46 !important;
+      background-color: #d1fae5 !important;
+      border-radius: 9999px !important;
+    }
+    .pdf-exporting #kpi-garden .num {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      display: inline !important;
+    }
+
     .pdf-section {
       break-inside: avoid;
       page-break-inside: avoid;
@@ -127,7 +146,7 @@
         print-color-adjust: exact !important;
         padding-bottom: 0 !important;
       }
-      .no-print { display: none !important; }
+      .no-print, #offer-card > footer { display: none !important; }
       #layout-shell { display: block !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
       #offer-section { display: block !important; }
       #offer-card {
@@ -162,6 +181,10 @@
         <span>68 وحدة متاحة</span>
         <span class="text-white/30">|</span>
         <span>حدائق أكتوبر — أمام جامعة زويل مباشرة</span>
+      </div>
+      <div id="sync-status-badge" class="hidden lg:flex items-center gap-1.5 bg-darkolive/60 border border-white/10 px-3 py-1.5 rounded-full text-[11px] font-bold text-cream/90">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span>نسخة احتياطية محلية</span>
       </div>
 
       <!-- Mobile Live Unit Count Badge -->
@@ -794,7 +817,7 @@
       document.getElementById('kpi-area').textContent = String(u.a);
       var kpiGarden = document.getElementById('kpi-garden');
       if (u.g > 0) {
-        kpiGarden.textContent = '+G ' + u.g + ' م² جاردن';
+        kpiGarden.innerHTML = '<span class="num" dir="ltr">&#x200E;+' + u.g + '</span> <span>م² جاردن</span>';
         kpiGarden.classList.remove('hidden');
       } else {
         kpiGarden.classList.add('hidden');
@@ -907,8 +930,15 @@
         clone.id = 'offer-card-clone';
         clone.classList.add('pdf-exporting');
 
-        // Remove non-print controls
+        // Remove non-print controls and delivery/legal footer from PDF
         clone.querySelectorAll('.no-print').forEach(function(el) { el.remove(); });
+        clone.querySelectorAll('footer').forEach(function(el) { el.remove(); });
+        var cloneGarden = clone.querySelector('#kpi-garden');
+        if (cloneGarden && u.g > 0) {
+          cloneGarden.classList.remove('hidden');
+          cloneGarden.setAttribute('dir', 'rtl');
+          cloneGarden.innerHTML = '<span class="num" dir="ltr">&#x200E;+' + u.g + '</span> <span>م² جاردن</span>';
+        }
 
         // Replace brand logo images in the PDF header with crisp text to prevent CORS/file:// breakage
         var headerBand = clone.querySelector('header');
@@ -1134,6 +1164,162 @@
       renderUnitsList();
     }
 
+    // =========================================================================
+    // Google Apps Script Web App Live Inventory Sync (IXORA Availability)
+    // Paste your deployed Apps Script Web App URL (.../exec) below.
+    // Also supports a published CSV URL as a fallback if needed.
+    // =========================================================================
+    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxy80eadhUucmChjt4Tctriv1MX0ONKONMDBaiEmSJiEY0gfS8L7zajshlybnfQc1is/exec';
+    var SHEET_CSV_URL = '';
+    var AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
+
+    function parseCsvLine(line) {
+      var cols = [];
+      var cur = '';
+      var inQuotes = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          cols.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      cols.push(cur.trim());
+      return cols;
+    }
+
+    function cleanNum(val) {
+      var n = Number(String(val || '').replace(/[^0-9.]/g, ''));
+      return isNaN(n) ? 0 : n;
+    }
+
+    function setSyncStatus(mode, label) {
+      var badge = document.getElementById('sync-status-badge');
+      if (!badge) return;
+      var dotClass = mode === 'live' ? 'bg-emerald-400' : 'bg-amber-400';
+      badge.innerHTML = '<span class="w-2 h-2 rounded-full ' + dotClass + '"></span><span>' + label + '</span>';
+    }
+
+    function rebuildBuildingDropdown() {
+      var bSel = document.getElementById('filter-building');
+      if (!bSel) return;
+      bSel.innerHTML = '<option value="">العمارة (الكل)</option>';
+      populateDropdowns();
+    }
+
+    function normalizeSheetUnit(u) {
+      if (!u) return null;
+      var b = String(u.b || '').trim();
+      var c = String(u.c || '').trim();
+      var a = cleanNum(u.a);
+      var p = cleanNum(u.p);
+      if (!b || !c || !a || !p) return null;
+      return {
+        b: b,
+        c: c,
+        f: cleanNum(u.f),
+        r: cleanNum(u.r) || 3,
+        a: a,
+        g: cleanNum(u.g),
+        pm: cleanNum(u.pm),
+        p: p
+      };
+    }
+
+    async function loadUnitsFromIxoraSheet() {
+      var endpoint = (APPS_SCRIPT_URL || SHEET_CSV_URL || '').trim();
+      if (!endpoint || endpoint.indexOf('http') !== 0) {
+        setSyncStatus('fallback', 'نسخة احتياطية محلية');
+        return false;
+      }
+      try {
+        var sep = endpoint.indexOf('?') === -1 ? '?' : '&';
+        var url = endpoint + sep + 't=' + Date.now();
+        var res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) {
+          setSyncStatus('fallback', 'تعذر مزامنة الشيت');
+          return false;
+        }
+
+        var raw = await res.text();
+        var parsed = [];
+        var trimmed = raw.trim();
+
+        if (trimmed.charAt(0) === '[' || trimmed.charAt(0) === '{') {
+          var jsonData = JSON.parse(trimmed);
+          var list = Array.isArray(jsonData) ? jsonData : (jsonData.units || []);
+          for (var k = 0; k < list.length; k++) {
+            var item = normalizeSheetUnit(list[k]);
+            if (item) parsed.push(item);
+          }
+        } else {
+          var lines = raw.split(/\r?\n/).filter(function(l) { return l.trim().length > 0; });
+          if (lines.length < 2) {
+            setSyncStatus('fallback', 'الشيت فارغ');
+            return false;
+          }
+          for (var i = 1; i < lines.length; i++) {
+            var c = parseCsvLine(lines[i]);
+            var status = String(c[c.length - 1] || '').trim().toUpperCase();
+            if (status !== 'AVAILABLE') continue;
+            var itemCsv = normalizeSheetUnit({
+              b: c[0],
+              c: c[1],
+              f: c[2],
+              r: c[3],
+              a: c[4],
+              g: c[5],
+              p: c[c.length - 2]
+            });
+            if (itemCsv) parsed.push(itemCsv);
+          }
+        }
+
+        if (parsed.length > 0) {
+          UNITS = parsed;
+          var now = new Date();
+          var hh = String(now.getHours()).padStart(2, '0');
+          var mm = String(now.getMinutes()).padStart(2, '0');
+          setSyncStatus('live', 'مباشر (' + parsed.length + ') • ' + hh + ':' + mm);
+          return true;
+        }
+        setSyncStatus('fallback', 'لا توجد وحدات متاحة بالشيت');
+        return false;
+      } catch (e) {
+        console.warn('Sheet sync failed, using fallback UNITS:', e);
+        setSyncStatus('fallback', 'نسخة احتياطية محلية');
+        return false;
+      }
+    }
+
+    function applySyncedUnits(showNotify) {
+      if (!UNITS || UNITS.length === 0) return;
+      var prevKey = state.selected ? (state.selected.b + '-' + state.selected.c) : '';
+      rebuildBuildingDropdown();
+      var stillAvailable = null;
+      if (prevKey) {
+        for (var i = 0; i < UNITS.length; i++) {
+          if ((UNITS[i].b + '-' + UNITS[i].c) === prevKey) {
+            stillAvailable = UNITS[i];
+            break;
+          }
+        }
+      }
+      selectUnit(stillAvailable || UNITS[0], false);
+      if (showNotify) {
+        showToast(stillAvailable ? 'تم تحديث الأسعار والوحدات من الشيت ✅' : 'تم تحديث القائمة وإزالة الوحدة غير المتاحة ✅');
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', function() {
       populateDropdowns();
 
@@ -1179,9 +1365,20 @@
       document.getElementById('btn-wa-mobile').addEventListener('click', copyWhatsApp);
       document.getElementById('btn-print-desktop').addEventListener('click', function() { window.print(); });
 
-      // Load first unit and render immediately
+      // Load first unit and render immediately (fallback)
       selectUnit(UNITS[0], false);
       setMobileView(window.innerWidth >= 1024 ? 'offer' : 'list');
+
+      // Initial live sync + 5-minute background refresh
+      loadUnitsFromIxoraSheet().then(function(updated) {
+        if (updated) applySyncedUnits(true);
+      });
+
+      setInterval(function() {
+        loadUnitsFromIxoraSheet().then(function(updated) {
+          if (updated) applySyncedUnits(false);
+        });
+      }, AUTO_SYNC_INTERVAL_MS);
     });
   </script>
 </body>
