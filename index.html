@@ -210,7 +210,7 @@
       <!-- Desktop Status Pill -->
       <div class="hidden lg:flex items-center gap-2 bg-darkolive/75 border border-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold">
         <span class="w-2 h-2 rounded-full bg-accent"></span>
-        <span>68 وحدة متاحة</span>
+        <span id="header-total-badge">68 وحدة متاحة</span>
         <span class="text-white/30">|</span>
         <span>حدائق أكتوبر — أمام جامعة زويل مباشرة</span>
       </div>
@@ -282,7 +282,7 @@
             type="button"
             class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-emerald-800 border-emerald-200 hover:bg-emerald-50"
           >
-            🌿 وحدات الجاردن فقط (7)
+            🌿 وحدات الجاردن فقط (<span id="garden-count" class="num">7</span>)
           </button>
           <button
             id="btn-reset-filters"
@@ -715,10 +715,19 @@
         matched.push(u);
       }
 
+      var totalGardenCount = 0;
+      for (var gIdx = 0; gIdx < UNITS.length; gIdx++) {
+        if (UNITS[gIdx].g > 0) totalGardenCount++;
+      }
+      var gardenCountEl = document.getElementById('garden-count');
+      if (gardenCountEl) gardenCountEl.textContent = String(totalGardenCount);
+
       document.getElementById('match-count').textContent = String(matched.length);
       document.getElementById('live-counter').textContent = String(matched.length);
       document.getElementById('tab-count').textContent = String(matched.length);
       document.getElementById('mobile-header-badge').textContent = matched.length + ' وحدة';
+      var hBadge = document.getElementById('header-total-badge');
+      if (hBadge) hBadge.textContent = UNITS.length + ' وحدة متاحة';
 
       var listEl = document.getElementById('units-list');
       listEl.innerHTML = '';
