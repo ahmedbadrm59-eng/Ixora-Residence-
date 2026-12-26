@@ -114,6 +114,57 @@
       display: none !important;
     }
 
+    /* Compact spacing for single-page A4 PDF */
+    .pdf-exporting > header {
+      padding: 10px 14px !important;
+      margin-bottom: 10px !important;
+    }
+
+    .pdf-exporting > section {
+      margin-bottom: 10px !important;
+    }
+
+    .pdf-exporting > section:nth-of-type(1) {
+      gap: 6px !important;
+    }
+
+    .pdf-exporting > section:nth-of-type(1) > div {
+      padding: 7px 6px !important;
+    }
+
+    .pdf-exporting #uploaded-layout-img {
+      max-height: 290px !important;
+    }
+
+    .pdf-exporting #placeholder-frame {
+      padding: 8px !important;
+    }
+
+    .pdf-exporting #rooms-grid > div {
+      padding: 6px !important;
+    }
+
+    .pdf-exporting > section:nth-of-type(3) {
+      padding: 8px !important;
+      gap: 6px !important;
+    }
+
+    .pdf-exporting > section:nth-of-type(3) > div {
+      padding: 6px !important;
+    }
+
+    .pdf-exporting #plans-grid {
+      gap: 8px !important;
+    }
+
+    .pdf-exporting #plans-grid > div {
+      padding: 10px 12px !important;
+    }
+
+    .pdf-exporting > footer {
+      padding: 8px 12px !important;
+    }
+
     .pdf-section {
       break-inside: avoid;
       page-break-inside: avoid;
@@ -162,6 +213,10 @@
         <span>68 وحدة متاحة</span>
         <span class="text-white/30">|</span>
         <span>حدائق أكتوبر — أمام جامعة زويل مباشرة</span>
+      </div>
+      <div id="sync-status-badge" class="hidden lg:flex items-center gap-1.5 bg-darkolive/60 border border-white/10 px-3 py-1.5 rounded-full text-[11px] font-bold text-cream/90">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span>نسخة احتياطية محلية</span>
       </div>
 
       <!-- Mobile Live Unit Count Badge -->
@@ -1024,7 +1079,7 @@
         var filename = area + 'm2' + (garden > 0 ? '_Garden_' + String(garden).replace(/[^0-9.]/g, '') + 'm2' : '') + '.pdf';
 
         var opt = {
-          margin: [4, 4, 4, 4],
+          margin: [3, 3, 3, 3],
           filename: filename,
           image: { type: 'jpeg', quality: 0.98 },
           html2canvas: {
@@ -1094,18 +1149,18 @@
         '▫️ *مقدم 5%*\n' +
         '- المقدم: ' + fmt(dp5) + ' جنيه\n' +
         '- تقسيط على 6 سنوات\n' +
-        '- القسط الشهري: ' + fmt(m5) + ' جنيه تقريباً\n' +
-        '- القسط الربع سنوي: ' + fmt(q5) + ' جنيه تقريباً\n\n' +
+        '- القسط الشهري: ' + fmt(m5) + ' جنيه\n' +
+        '- القسط الربع سنوي: ' + fmt(q5) + ' جنيه\n\n' +
         '▫️ *مقدم 10%*\n' +
         '- المقدم: ' + fmt(dp10) + ' جنيه\n' +
         '- تقسيط على 7 سنوات\n' +
-        '- القسط الشهري: ' + fmt(m10) + ' جنيه تقريباً\n' +
-        '- القسط الربع سنوي: ' + fmt(q10) + ' جنيه تقريباً\n\n' +
+        '- القسط الشهري: ' + fmt(m10) + ' جنيه\n' +
+        '- القسط الربع سنوي: ' + fmt(q10) + ' جنيه\n\n' +
         '▫️ *مقدم 15%*\n' +
         '- المقدم: ' + fmt(dp15) + ' جنيه\n' +
         '- تقسيط على 8 سنوات\n' +
-        '- القسط الشهري: ' + fmt(m15) + ' جنيه تقريباً\n' +
-        '- القسط الربع سنوي: ' + fmt(q15) + ' جنيه تقريباً\n\n' +
+        '- القسط الشهري: ' + fmt(m15) + ' جنيه\n' +
+        '- القسط الربع سنوي: ' + fmt(q15) + ' جنيه\n\n' +
         '⏳ الاستلام خلال 30 شهر طبقاً للعقد.\n' +
         '🏠 نصف تشطيب.\n' +
         '🚙 السعر شامل باكية الجراج.\n\n' +
@@ -1132,6 +1187,162 @@
       var gBtn = document.getElementById('btn-garden-toggle');
       gBtn.className = 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-emerald-800 border-emerald-200 hover:bg-emerald-50';
       renderUnitsList();
+    }
+
+    // =========================================================================
+    // Google Apps Script Web App Live Inventory Sync (IXORA Availability)
+    // Paste your deployed Apps Script Web App URL (.../exec) below.
+    // Also supports a published CSV URL as a fallback if needed.
+    // =========================================================================
+    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxy80eadhUucmChjt4Tctriv1MX0ONKONMDBaiEmSJiEY0gfS8L7zajshlybnfQc1is/exec';
+    var SHEET_CSV_URL = '';
+    var AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
+
+    function parseCsvLine(line) {
+      var cols = [];
+      var cur = '';
+      var inQuotes = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          cols.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      cols.push(cur.trim());
+      return cols;
+    }
+
+    function cleanNum(val) {
+      var n = Number(String(val || '').replace(/[^0-9.]/g, ''));
+      return isNaN(n) ? 0 : n;
+    }
+
+    function setSyncStatus(mode, label) {
+      var badge = document.getElementById('sync-status-badge');
+      if (!badge) return;
+      var dotClass = mode === 'live' ? 'bg-emerald-400' : 'bg-amber-400';
+      badge.innerHTML = '<span class="w-2 h-2 rounded-full ' + dotClass + '"></span><span>' + label + '</span>';
+    }
+
+    function rebuildBuildingDropdown() {
+      var bSel = document.getElementById('filter-building');
+      if (!bSel) return;
+      bSel.innerHTML = '<option value="">العمارة (الكل)</option>';
+      populateDropdowns();
+    }
+
+    function normalizeSheetUnit(u) {
+      if (!u) return null;
+      var b = String(u.b || '').trim();
+      var c = String(u.c || '').trim();
+      var a = cleanNum(u.a);
+      var p = cleanNum(u.p);
+      if (!b || !c || !a || !p) return null;
+      return {
+        b: b,
+        c: c,
+        f: cleanNum(u.f),
+        r: cleanNum(u.r) || 3,
+        a: a,
+        g: cleanNum(u.g),
+        pm: cleanNum(u.pm),
+        p: p
+      };
+    }
+
+    async function loadUnitsFromIxoraSheet() {
+      var endpoint = (APPS_SCRIPT_URL || SHEET_CSV_URL || '').trim();
+      if (!endpoint || endpoint.indexOf('http') !== 0) {
+        setSyncStatus('fallback', 'نسخة احتياطية محلية');
+        return false;
+      }
+      try {
+        var sep = endpoint.indexOf('?') === -1 ? '?' : '&';
+        var url = endpoint + sep + 't=' + Date.now();
+        var res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) {
+          setSyncStatus('fallback', 'تعذر مزامنة الشيت');
+          return false;
+        }
+
+        var raw = await res.text();
+        var parsed = [];
+        var trimmed = raw.trim();
+
+        if (trimmed.charAt(0) === '[' || trimmed.charAt(0) === '{') {
+          var jsonData = JSON.parse(trimmed);
+          var list = Array.isArray(jsonData) ? jsonData : (jsonData.units || []);
+          for (var k = 0; k < list.length; k++) {
+            var item = normalizeSheetUnit(list[k]);
+            if (item) parsed.push(item);
+          }
+        } else {
+          var lines = raw.split(/\r?\n/).filter(function(l) { return l.trim().length > 0; });
+          if (lines.length < 2) {
+            setSyncStatus('fallback', 'الشيت فارغ');
+            return false;
+          }
+          for (var i = 1; i < lines.length; i++) {
+            var c = parseCsvLine(lines[i]);
+            var status = String(c[c.length - 1] || '').trim().toUpperCase();
+            if (status !== 'AVAILABLE') continue;
+            var itemCsv = normalizeSheetUnit({
+              b: c[0],
+              c: c[1],
+              f: c[2],
+              r: c[3],
+              a: c[4],
+              g: c[5],
+              p: c[c.length - 2]
+            });
+            if (itemCsv) parsed.push(itemCsv);
+          }
+        }
+
+        if (parsed.length > 0) {
+          UNITS = parsed;
+          var now = new Date();
+          var hh = String(now.getHours()).padStart(2, '0');
+          var mm = String(now.getMinutes()).padStart(2, '0');
+          setSyncStatus('live', 'مباشر (' + parsed.length + ') • ' + hh + ':' + mm);
+          return true;
+        }
+        setSyncStatus('fallback', 'لا توجد وحدات متاحة بالشيت');
+        return false;
+      } catch (e) {
+        console.warn('Sheet sync failed, using fallback UNITS:', e);
+        setSyncStatus('fallback', 'نسخة احتياطية محلية');
+        return false;
+      }
+    }
+
+    function applySyncedUnits(showNotify) {
+      if (!UNITS || UNITS.length === 0) return;
+      var prevKey = state.selected ? (state.selected.b + '-' + state.selected.c) : '';
+      rebuildBuildingDropdown();
+      var stillAvailable = null;
+      if (prevKey) {
+        for (var i = 0; i < UNITS.length; i++) {
+          if ((UNITS[i].b + '-' + UNITS[i].c) === prevKey) {
+            stillAvailable = UNITS[i];
+            break;
+          }
+        }
+      }
+      selectUnit(stillAvailable || UNITS[0], false);
+      if (showNotify) {
+        showToast(stillAvailable ? 'تم تحديث الأسعار والوحدات من الشيت ✅' : 'تم تحديث القائمة وإزالة الوحدة غير المتاحة ✅');
+      }
     }
 
     window.addEventListener('DOMContentLoaded', function() {
@@ -1179,9 +1390,20 @@
       document.getElementById('btn-wa-mobile').addEventListener('click', copyWhatsApp);
       document.getElementById('btn-print-desktop').addEventListener('click', function() { window.print(); });
 
-      // Load first unit and render immediately
+      // Load first unit and render immediately (fallback)
       selectUnit(UNITS[0], false);
       setMobileView(window.innerWidth >= 1024 ? 'offer' : 'list');
+
+      // Initial live sync + 5-minute background refresh
+      loadUnitsFromIxoraSheet().then(function(updated) {
+        if (updated) applySyncedUnits(true);
+      });
+
+      setInterval(function() {
+        loadUnitsFromIxoraSheet().then(function(updated) {
+          if (updated) applySyncedUnits(false);
+        });
+      }, AUTO_SYNC_INTERVAL_MS);
     });
   </script>
 </body>
