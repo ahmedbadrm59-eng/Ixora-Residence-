@@ -175,8 +175,8 @@
         <img src="images/jora-logo.png" alt="Jora Developments" class="h-6 sm:h-7 w-auto object-contain" />
       </div>
 
-      <!-- Desktop Status Pill -->
-<div class="hidden lg:flex items-center gap-2 bg-darkolivegreen/75 border border-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+     <!-- Desktop Status Pill -->
+<div class="hidden lg:flex items-center gap-2 bg-darkolive/75 border border-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold">
   <span class="w-2 h-2 rounded-full bg-accent"></span>
   <span id="desktop-unit-count">68 وحدة متاحة</span>
   <span class="text-white/30">|</span>
@@ -190,8 +190,7 @@
 
       <!-- Mobile Live Unit Count Badge -->
 <div class="lg:hidden flex items-center gap-2">
-  <span id="mobile-header-badge" class="bg-darkolivegreen/80 border border-white/15 px-3 py-1 rounded-full text-[11px] font-bold num">68 وحدة</span>
-</div>
+        <span id="mobile-header-badge" class="bg-darkolive/80 border border-white/15 px-3 py-1 rounded-full text-[11px] font-bold num">68 وحدة</span>
       </div>
     </div>
 
@@ -283,7 +282,7 @@
 
         <!-- Live Filtered Counter -->
         <div class="flex items-center justify-between text-[11px] font-bold text-olive px-0.5">
-          <span>نتائج البحث: <span id="live-counter" class="text-accent num">68</span> من 68 وحدة</span>
+          <span>نتائج البحث: <span id="live-counter" class="text-accent num">68</span> من <span id="total-units-count" class="num">68</span> وحدة</span>
         </div>
       </div>
 
@@ -683,10 +682,15 @@
         matched.push(u);
       }
 
+      var totalAvailable = UNITS.length;
       document.getElementById('match-count').textContent = String(matched.length);
       document.getElementById('live-counter').textContent = String(matched.length);
+      var totalEl = document.getElementById('total-units-count');
+      if (totalEl) totalEl.textContent = String(totalAvailable);
+      var desktopCountEl = document.getElementById('desktop-unit-count');
+      if (desktopCountEl) desktopCountEl.textContent = totalAvailable + ' وحدة متاحة';
       document.getElementById('tab-count').textContent = String(matched.length);
-      document.getElementById('mobile-header-badge').textContent = matched.length + ' وحدة';
+      document.getElementById('mobile-header-badge').textContent = totalAvailable + ' وحدة';
 
       var listEl = document.getElementById('units-list');
       listEl.innerHTML = '';
@@ -1314,8 +1318,19 @@
       }
     }
 
+    function updateTotalUnitCounters() {
+      var totalAvailable = UNITS.length;
+      var desktopCountEl = document.getElementById('desktop-unit-count');
+      if (desktopCountEl) desktopCountEl.textContent = totalAvailable + ' وحدة متاحة';
+      var mobileEl = document.getElementById('mobile-header-badge');
+      if (mobileEl) mobileEl.textContent = totalAvailable + ' وحدة';
+      var totalEl = document.getElementById('total-units-count');
+      if (totalEl) totalEl.textContent = String(totalAvailable);
+    }
+
     function applySyncedUnits(showNotify) {
       if (!UNITS || UNITS.length === 0) return;
+      updateTotalUnitCounters();
       var prevKey = state.selected ? (state.selected.b + '-' + state.selected.c) : '';
       rebuildBuildingDropdown();
       var stillAvailable = null;
@@ -1379,6 +1394,7 @@
       document.getElementById('btn-print-desktop').addEventListener('click', function() { window.print(); });
 
       // Load first unit and render immediately (fallback)
+      updateTotalUnitCounters();
       selectUnit(UNITS[0], false);
       setMobileView(window.innerWidth >= 1024 ? 'offer' : 'list');
 
