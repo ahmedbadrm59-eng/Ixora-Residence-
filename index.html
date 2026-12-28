@@ -114,6 +114,10 @@
       display: none !important;
     }
 
+    .pdf-exporting #kpi-garden.hidden {
+      display: none !important;
+    }
+
     .pdf-exporting #kpi-garden {
       display: inline-block !important;
       direction: rtl !important;
@@ -938,10 +942,16 @@
         clone.querySelectorAll('.no-print').forEach(function(el) { el.remove(); });
         clone.querySelectorAll('footer').forEach(function(el) { el.remove(); });
         var cloneGarden = clone.querySelector('#kpi-garden');
-        if (cloneGarden && u.g > 0) {
-          cloneGarden.classList.remove('hidden');
-          cloneGarden.setAttribute('dir', 'rtl');
-          cloneGarden.innerHTML = '<span class="num" dir="ltr">&#x200E;+' + u.g + '</span> <span>م² جاردن</span>';
+        if (cloneGarden) {
+          if (u.g > 0) {
+            cloneGarden.classList.remove('hidden');
+            cloneGarden.setAttribute('dir', 'rtl');
+            cloneGarden.innerHTML = '<span class="num" dir="ltr">&#x200E;+' + u.g + '</span> <span>م² جاردن</span>';
+          } else {
+            cloneGarden.classList.add('hidden');
+            cloneGarden.innerHTML = '';
+            cloneGarden.remove();
+          }
         }
 
         // Replace brand logo images in the PDF header with crisp text to prevent CORS/file:// breakage
